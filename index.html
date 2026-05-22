@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Smart Home Controller + Phone Torch + CCTV + Bluetooth</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Smart Home Controller <span style="font-size:13px;color:#7aa2ff;">+ Torch + CCTV + Bluetooth</span></h1>
+    <div class="sub">Control devices, sensors, flashlight, CCTV & Bluetooth.</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="livebar">
+    <div>Devices ON: <span id="liveDevices">0</span></div>
+    <div>Total Power: <span id="livePower">0</span>W</div>
+    <div>Temperature: <span id="liveTemp" class="sensor">-- °C</span></div>
+    <div>Humidity: <span id="liveHumid" class="sensor">-- %</span></div>
+    <div>Time: <span id="liveClock" class="clock">--:--:--</span></div>
+  </div>
+
+  <!-- Torch -->
+  <section style="margin-top:20px;background:#13173a;padding:14px;border-radius:14px;border:1px solid #2a2f5f;">
+    <h3>📱 Phone Torch Control</h3>
+    <div style="display:flex;gap:10px;">
+      <button id="torchOn" class="btn btn-on">Torch ON</button>
+      <button id="torchOff" class="btn btn-off">Torch OFF</button>
+    </div>
+  </section>
+
+  <!-- ⭐ CCTV CAMERA SECTION ADDED HERE ⭐ -->
+  <section style="margin-top:20px;background:#13173a;padding:14px;border-radius:14px;border:1px solid #2a2f5f;">
+    <h3>📷 CCTV Camera Live View</h3>
+    <p style="color:#aab4e0;font-size:14px;">Shows live camera feed (back camera)</p>
+
+    <div style="display:flex;gap:10px;margin-bottom:10px;">
+      <button id="camStart" class="btn btn-on">Start CCTV</button>
+      <button id="camStop" class="btn btn-off">Stop CCTV</button>
+    </div>
+
+    <video id="cctvView" width="100%" autoplay playsinline style="border-radius:12px;border:1px solid #2a2f5f;"></video>
+  </section>
+
+  <!-- Bluetooth -->
+  <section style="margin-top:20px;background:#13173a;padding:14px;border-radius:14px;border:1px solid #2a2f5f;">
+    <h3>🔵 Bluetooth Control</h3>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <button id="bleConnect" class="btn btn-on">Connect Bluetooth</button>
+      <button id="bleDisconnect" class="btn btn-off">Disconnect</button>
+      <span id="bleState" style="color:#ff6b6b;font-weight:600;">Disconnected 🔴</span>
+    </div>
+  </section>
+
+  <section class="grid" id="deviceGrid"></section>
+
+  <section id="liveRoom">
+    <h3>Live Room</h3>
+    <div class="livegrid">
+      <div class="livecard"><div class="bulb" id="bulb"><div class="glass"></div><div class="base"></div></div><div>Light</div></div>
+      <div class="livecard"><div class="fan" id="fan"><div class="blade b1"></div><div class="blade b2"></div><div class="blade b3"></div></div><div>Fan</div></div>
+      <div class="livecard"><div class="ac"></div><div class="air off" id="acAir"></div><div>Air Conditioner</div></div>
+      <div class="livecard"><div class="heater" id="heaterBox"><div class="coil"></div></div><div>Heater</div></div>
+    </div>
+  </section>
+
+  <h3>Event Log</h3>
+  <div id="log" class="log"></div>
+
+</main>
+
+<template id="deviceTpl">
+  <div class="card">
+    <div class="row">
+      <h3 class="title"></h3>
+      <span class="status-pill"><span class="status-dot"></span><span class="status-text">OFF</span></span>
+    </div>
+    <div class="row">
+      <button class="btn btn-on">Turn ON</button>
+      <button class="btn btn-off">Turn OFF</button>
+    </div>
+    <div class="row">
+      <input class="seconds" type="number" min="5" step="5" value="30" />
+      <button class="btn set-timer">Set Timer (s)</button>
+      <span class="timer-left">Timer: none</span>
+    </div>
+  </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
